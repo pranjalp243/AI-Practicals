@@ -1,4 +1,4 @@
-# Simple Reflex Agent for Vacuum Cleaner World
+Simple Reflex Agent for Vacuum Cleaner World :
 
 def vacuum_agent(location, status):
     if status == "Dirty":
@@ -8,8 +8,7 @@ def vacuum_agent(location, status):
     elif location == "B":
         return "Move Left"
 
-
-# Main Program
+Main Program :
 print("Vacuum Cleaner World")
 
 location = input("Enter current location (A/B):").upper()
@@ -21,7 +20,7 @@ print("\nCurrent Location :", location)
 print("Action Performed : ", action)
 print("Room status :", status)
 
-Output:
+Output :
 Ex-1-
 Vacuum Cleaner World
 
