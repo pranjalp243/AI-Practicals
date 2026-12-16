@@ -1,0 +1,63 @@
+Develop a simple chatbot using predefined rules and pattern matching :
+
+import re
+
+def chatbot(user_input):
+    user_input = user_input.lower().strip()
+
+    if re.search(r'\b(hello|hi|hey)\b', user_input):
+        return "Hello! How can I help you?"
+
+    elif re.search(r'\b(name|who are you)\b', user_input):
+        return "I am SimpleBot, a rule-based chatbot."
+
+    elif re.search(r'\b(how are you|how do you feel)\b', user_input):
+        return "I am fine! Thank you for asking."
+
+    elif re.search(r'\b(what is ai|artificial intelligence)\b', user_input):
+        return "AI stands for Artificial Intelligence. It enables machines to perform tasks that normally require human intelligence."
+
+    elif re.search(r'\b(help|can you help)\b', user_input):
+        return "Sure! I can answer some basic predefined questions."
+
+    elif re.search(r'\b(bye|goodbye|exit)\b', user_input):
+        return "Goodbye! Have a nice day."
+
+    else:
+        return "Sorry, I don't understand that. Please try another question."
+
+
+print("=== Simple AI Chatbot ===")
+print("Type 'bye' or 'exit' to end the conversation.")
+
+while True:
+    user_input = input("You: ")
+
+    response = chatbot(user_input)
+    print("Bot:", response)
+
+    if re.search(r'\b(bye|goodbye|exit)\b', user_input.lower()):
+        break
+
+Output :
+
+=== Simple AI Chatbot ===
+Type 'bye' or 'exit' to end the conversation.
+
+You: Hello
+Bot: Hello! How can I help you?
+
+You: What is your name?
+Bot: I am SimpleBot, a rule-based chatbot.
+
+You: What is AI?
+Bot: AI stands for Artificial Intelligence. It enables machines to perform tasks that normally require human intelligence.
+
+You: Can you help me?
+Bot: Sure! I can answer some basic predefined questions.
+
+You: ok
+Bot: Sorry, I don't understand that. Please try another question.
+
+You: Bye
+Bot: Goodbye! Have a nice day.
