@@ -1,7 +1,5 @@
 To design and implement adversarial search with Alpha-Beta pruning :
 
-Code : 
-
 def alpha_beta(depth, node, maximizing, values, alpha, beta):
     if depth == 3:
         return values[node]
