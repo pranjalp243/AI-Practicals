@@ -1,0 +1,108 @@
+Implement Tower of Hanoi by State Space Search :
+
+Code :
+
+from collections import deque
+
+def tower_of_hanoi(n):
+    # Initial state: all disks on peg A
+    initial_state = (tuple(range(n, 0, -1)), (), ())
+
+    # Goal state: all disks on peg C
+    goal_state = ((), (), tuple(range(n, 0, -1)))
+
+    # Queue for Breadth-First Search (BFS)
+    queue = deque([(initial_state, [])])
+
+    # Set to store visited states
+    visited = {initial_state}
+
+    # Peg names
+    peg_names = ['A', 'B', 'C']
+
+    while queue:
+        state, path = queue.popleft()
+
+        # Check whether goal is reached
+        if state == goal_state:
+            print("Solution found!")
+            print("Initial State:", initial_state)
+            print("Goal State:", goal_state)
+            print("\nSequence of Moves:")
+
+            for i, move in enumerate(path, 1):
+                print(f"Move {i}: {move}")
+
+            print("\nTotal Moves:", len(path))
+            return
+
+        # Generate all possible legal moves
+        for source in range(3):
+            if not state[source]:
+                continue
+
+            # Top disk of source peg
+            disk = state[source][-1]
+
+            for destination in range(3):
+                if source == destination:
+                    continue
+
+                # Check whether the move is legal
+                if (not state[destination] or
+                        state[destination][-1] > disk):
+
+                    # Create a new state
+                    new_state = [list(peg) for peg in state]
+
+                    new_state[source].pop()
+                    new_state[destination].append(disk)
+
+                    new_state = tuple(tuple(peg) for peg in new_state)
+
+                    # Visit only new states
+                    if new_state not in visited:
+                        visited.add(new_state)
+
+                        move = (
+                            f"Move disk {disk} "
+                            f"from {peg_names[source]} "
+                            f"to {peg_names[destination]}"
+                        )
+
+                        queue.append(
+                            (new_state, path + [move])
+                        )
+
+
+# Main program
+n = int(input("Enter number of disks: "))
+
+if n > 0:
+    tower_of_hanoi(n)
+else:
+    print("Number of disks must be greater than 0.")
+
+
+Output :
+
+Enter number of disks: 3
+
+Solution found!
+
+Initial State: ((3, 2, 1), (), ())
+Goal State: ((), (), (3, 2, 1))
+
+
+Sequence of Moves:
+
+Move 1: Move disk 1 from A to C
+Move 2: Move disk 2 from A to B
+Move 3: Move disk 1 from C to B
+Move 4: Move disk 3 from A to C
+Move 5: Move disk 1 from B to A
+Move 6: Move disk 2 from B to C
+Move 7: Move disk 1 from A to C
+
+
+Total Moves: 7
