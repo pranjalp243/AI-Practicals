@@ -20,3 +20,26 @@ action = vacuum_agent(location, status)
 print("\nCurrent Location :", location)
 print("Action Performed : ", action)
 print("Room status :", status)
+
+Output:
+Ex-1-
+Vacuum Cleaner World
+
+Enter current location (A/B): A
+
+Enter room status (Clean/Dirty): Dirty
+
+Current Location : A
+Room status : Dirty
+Action Performed : suck
+
+Ex-2-
+Vacuum Cleaner World
+
+Enter current location (A/B): B
+
+Enter room status (Clean/Dirty): Clean
+
+Current Location : B
+Room status : Clean
+Action Performed : Move Left
