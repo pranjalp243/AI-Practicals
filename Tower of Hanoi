@@ -1,7 +1,5 @@
 Implement Tower of Hanoi by State Space Search :
 
-Code :
-
 from collections import deque
 
 def tower_of_hanoi(n):
