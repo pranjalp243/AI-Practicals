@@ -1,4 +1,4 @@
-Implement A* search algorithm solving for 8 puzzle problem.
+Implement A* search algorithm solving for 8 puzzle problem :
 
 import heapq
 
